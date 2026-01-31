@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patch Manager Docs</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Patch Manager Docs</h1>
+        <p>Reference for the backend API and TortoiseSVN hook.</p>
+      </header>
+      <section class="panel">
+        <h2>Commit summary</h2>
+        <p>
+          The summary page lists every commit in the format:
+          <code>commit &lt;commitNumber&gt; &lt;author&gt;</code> followed by the
+          description on the next line. Visit <code>/commits/summary</code> to
+          view it.
+        </p>
+      </section>
+      <section class="panel">
+        <h2>Hook enforcement</h2>
+        <p>
+          The provided TortoiseSVN hook requires a commit message line such as
+          <code>Patch: 1.2.3</code> and posts commits to the backend.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

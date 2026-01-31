@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patch Manager</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Patch Manager</h1>
+        <p>Track commits by patch version and move them as needed.</p>
+        <nav>
+          <a href="/commits/summary" target="_blank" rel="noopener">View commit summary</a>
+        </nav>
+      </header>
+
+      <section class="panel">
+        <h2>Create Patch</h2>
+        <form id="patch-form">
+          <label>
+            Patch name
+            <input type="text" name="name" placeholder="1.2.3" required />
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="2" placeholder="Optional details"></textarea>
+          </label>
+          <button type="submit">Create patch</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Move Commit</h2>
+        <form id="move-form">
+          <label>
+            Commit
+            <select name="commit" required></select>
+          </label>
+          <label>
+            Destination patch
+            <select name="patch" required></select>
+          </label>
+          <button type="submit">Move commit</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Current Patches</h2>
+        <div id="patches"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
