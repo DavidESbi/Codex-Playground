@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commit Summary</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Commit Summary</h1>
+        <p>All commits listed in chronological order with no pagination.</p>
+      </header>
+      <section class="panel">
+        <div th:if="${#lists.isEmpty(commits)}">
+          <p>No commits have been recorded yet.</p>
+        </div>
+        <div th:unless="${#lists.isEmpty(commits)}">
+          <article class="commit-summary" th:each="commit : ${commits}">
+            <div class="commit-line">
+              commit <span th:text="${commit.commitNumber}"></span> <span th:text="${commit.author}"></span>
+            </div>
+            <div class="commit-description" th:text="${commit.description}"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
